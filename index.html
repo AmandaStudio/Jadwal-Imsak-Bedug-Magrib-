@@ -1,0 +1,1745 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#6A1B9A" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Jadwal Kegiatan Ramadhan - AmandaStudio</title>
+  <style>
+    :root {
+      --bg-app: #F3F5F9;
+      --topbar-bg: #6A1B9A;
+      --text-dark: #1E2438;
+      --text-muted: #5A627A;
+      --card-shadow: 0 8px 18px rgba(30, 36, 56, 0.14);
+      --radius-lg: 20px;
+      --radius-md: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #E2E6EE;
+      color: var(--text-dark);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      background-color: var(--bg-app);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.08);
+      overflow-x: hidden;
+    }
+    .topbar {
+      background-color: var(--topbar-bg);
+      height: 58px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+    }
+
+    .topbar-btn {
+      width: 38px;
+      height: 38px;
+      border: none;
+      background: transparent;
+      color: #FFFFFF;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .topbar-btn:active {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .topbar-title {
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .topbar-title.visible {
+      opacity: 1;
+    }
+
+    .view {
+      display: none;
+      padding: 18px 16px 28px;
+      flex: 1;
+      animation: fadeSlide 0.22s ease;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #7B1FA2 0%, #3F37C9 52%, #2446B8 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 22px 18px;
+      text-align: center;
+      box-shadow: var(--card-shadow);
+      margin-bottom: 22px;
+    }
+
+    .hero-card h1 {
+      font-size: 21px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .hero-sub {
+      font-size: 13.5px;
+      opacity: 0.92;
+      margin-bottom: 12px;
+    }
+
+    .hero-icon-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 20px;
+    }
+
+      dius: 10px;
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.18);
+    } 
+
+    
+
+    .section-label {
+      font-size: 15px;
+      font-weight: 800;
+      color: #161D36;
+      letter-spacing: 0.4px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .menu-card {
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 18px 12px;
+      color: #FFFFFF;
+      text-align: center;
+      box-shadow: var(--card-shadow);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 128px;
+      transition: transform 0.14s ease;
+    }
+
+    .menu-card:active {
+      transform: scale(0.97);
+    }
+
+    .grad-imsak { background: linear-gradient(135deg, #00BFA5 0%, #00695C 100%); }
+    .grad-dzikir { background: linear-gradient(135deg, #2979FF 0%, #E040FB 100%); }
+    .grad-sholat { background: linear-gradient(135deg, #3949AB 0%, #7E57C2 100%); }
+    .grad-ceklist { background: linear-gradient(135deg, #00897B 0%, #00C853 100%); }
+
+    /* Slot Simulasi Iklan Banner & Native (Siap AdMob / Amazon) */
+    .ad-slot-wrap {
+      margin: 14px 0;
+      border: 1.5px dashed #9AA5BE;
+      border-radius: 14px;
+      background: #FFFFFF;
+      padding: 10px 12px;
+      text-align: center;
+      position: relative;
+    }
+
+    .ad-badge {
+      display: inline-block;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: #4A5568;
+      background: #EDF2F7;
+      border-radius: 6px;
+      padding: 2px 6px;
+      margin-bottom: 4px;
+    }
+
+    .ad-sim-text {
+      font-size: 11.5px;
+      color: #5A627A;
+      line-height: 1.35;
+    }
+    .menu-icon {
+      width: 34px;
+      height: 34px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .menu-card h3 {
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .menu-card p {
+      font-size: 11.2px;
+      opacity: 0.9;
+    }
+
+    .banner-alarm {
+      background: linear-gradient(135deg, #D85604 0%, #F44336 56%, #E53935 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+      display: grid;
+      grid-template-columns: 1.15fr 1px 0.85fr;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--card-shadow);
+      margin-bottom: 14px;
+    }
+
+    .banner-left {
+      text-align: center;
+    }
+
+    .banner-left h3 {
+      font-size: 15.5px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 5px;
+    }
+
+    .banner-left p {
+      font-size: 11.5px;
+      opacity: 0.92;
+    }
+
+    .banner-divider {
+      width: 1px;
+      height: 68px;
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .banner-right {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .banner-right .label-top {
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .banner-right .label-sub {
+      font-size: 11px;
+      opacity: 0.9;
+      margin-bottom: 4px;
+    }
+
+    .btn-atur {
+      background: #E8EAF0;
+      color: #D84315;
+      border: none;
+      border-radius: 10px;
+      padding: 6px 20px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+    }
+
+    .btn-atur:active {
+      transform: scale(0.96);
+    }
+
+    /* Tab Transparan dengan Bingkai Gradasi CMYK & Teks AmandaStudio Gradasi CMYK */
+    .cmyk-frame-tab {
+      position: relative;
+      border-radius: 14px;
+      padding: 2px;
+      background: linear-gradient(90deg, #00BCD4 0%, #EC407A 35%, #FFCA28 70%, #263238 100%);
+      margin-top: 4px;
+    }
+
+    .cmyk-frame-inner {
+      background-color: var(--bg-app);
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 500;
+      color: #2B3144;
+    }
+
+        .amanda-cmyk-text {
+      position: relative;
+      display: inline-block;
+      font-weight: 800;
+      background-image:
+        linear-gradient(
+          115deg,
+          transparent 34%,
+          rgba(255, 255, 255, 0.92) 48%,
+          rgba(255, 255, 255, 0.98) 50%,
+          rgba(255, 255, 255, 0.92) 52%,
+          transparent 66%
+        ),
+        linear-gradient(
+          90deg,
+          #00ACC1 0%,
+          #D81B60 36%,
+          #F59E0B 72%,
+          #212121 100%
+        );
+      background-size: 240% 100%, 100% 100%;
+      background-position: 160% 0, 0 0;
+      background-repeat: no-repeat;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      animation: amandaShimmer 2.8s ease-in-out infinite;
+    }
+
+    @keyframes amandaShimmer {
+      0% {
+        background-position: 160% 0, 0 0;
+      }
+      55%, 100% {
+        background-position: -80% 0, 0 0;
+      }
+    }
+
+
+    /* Overlay Simulasi Iklan Interstitial (AdMob / Amazon) */
+    .interstitial-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 20, 34, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 90;
+      padding: 20px;
+    }
+
+    .interstitial-modal.open {
+      display: flex;
+    }
+
+    .interstitial-box {
+      width: 100%;
+      max-width: 360px;
+      background: #FFFFFF;
+      border-radius: 18px;
+      padding: 20px 18px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .interstitial-close {
+      margin-top: 14px;
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      background: #6A1B9A;
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .sub-card {
+      background: #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 12px rgba(30, 36, 56, 0.07);
+    }
+
+    .sub-header-banner {
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+      color: #FFFFFF;
+      margin-bottom: 14px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .sub-header-banner h2 {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .sub-header-banner p {
+      font-size: 12px;
+      opacity: 0.92;
+    }
+
+    .schedule-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .schedule-table th {
+      text-align: left;
+      padding: 9px 6px;
+      border-bottom: 2px solid #E2E8F0;
+      color: #4A5568;
+      font-weight: 700;
+    }
+
+    .schedule-table td {
+      padding: 9px 6px;
+      border-bottom: 1px solid #EDF2F7;
+      color: #1E2438;
+    }
+
+    .schedule-table tr.today-row {
+      background: #E6FFFA;
+      font-weight: 700;
+    }
+
+    .prayer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid #EDF2F7;
+    }
+
+    .prayer-row:last-child {
+      border-bottom: none;
+    }
+
+    .prayer-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #1E2438;
+    }
+
+    .prayer-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .prayer-time {
+      font-size: 15px;
+      font-weight: 800;
+      color: #3949AB;
+      margin-right: 10px;
+    }
+
+    .tab-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #E4E8F1;
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    .tab-switch button {
+      border: none;
+      background: transparent;
+      padding: 9px 10px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #4A5568;
+      cursor: pointer;
+    }
+
+    .tab-switch button.active {
+      background: #FFFFFF;
+      color: #6A1B9A;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .arabic-text {
+      direction: rtl;
+      text-align: right;
+      font-size: 21px;
+      line-height: 1.9;
+      font-weight: 600;
+      color: #161D36;
+      margin-bottom: 8px;
+    }
+
+    .latin-text {
+      font-size: 12px;
+      font-style: italic;
+      color: #3949AB;
+      margin-bottom: 6px;
+      line-height: 1.45;
+    }
+
+    .meaning-text {
+      font-size: 12px;
+      color: #4A5568;
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+
+    .tasbih-btn {
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 12px;
+      background: linear-gradient(135deg, #2979FF 0%, #AB47BC 100%);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tasbih-btn.done {
+      background: #00A152;
+    }
+    .progress-wrap {
+      background: #E2E8F0;
+      height: 10px;
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 8px 0 6px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #00897B 0%, #00C853 100%);
+      transition: width 0.25s ease;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 0;
+      border-bottom: 1px solid #EDF2F7;
+      cursor: pointer;
+    }
+
+    .check-item:last-child {
+      border-bottom: none;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      accent-color: #00A152;
+      flex-shrink: 0;
+    }
+
+    .check-item.checked span {
+      text-decoration: line-through;
+      color: #8A94A6;
+    }
+
+    .field-group {
+      margin-bottom: 12px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #2D3748;
+      margin-bottom: 5px;
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1.5px solid #CBD5E0;
+      border-radius: 10px;
+      font-size: 13px;
+      background: #F8FAFC;
+      color: #1E2438;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .btn-action {
+      flex: 1;
+      min-width: 110px;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #FFFFFF;
+      background: #6A1B9A;
+      cursor: pointer;
+    }
+
+    .btn-action.secondary {
+      background: #4A5568;
+    }
+
+    .btn-action.warn {
+      background: #D84315;
+    }
+
+    .switch-toggle {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .switch-toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .switch-slider {
+      position: absolute;
+      inset: 0;
+      background-color: #CBD5E0;
+      border-radius: 24px;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+
+    .switch-slider::before {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #FFFFFF;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+
+    .switch-toggle input:checked + .switch-slider {
+      background-color: #00A152;
+    }
+
+    .switch-toggle input:checked + .switch-slider::before {
+      transform: translateX(20px);
+    }
+
+    .status-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 99px;
+      background: #EDF2F7;
+      color: #4A5568;
+      margin-top: 6px;
+    }
+
+    .status-pill.active {
+      background: #E6FFFA;
+      color: #00695C;
+    }
+    /* Sembunyikan bilah ungu atas khusus saat homescreen aktif */
+    .app-shell:has(#view-home.active) .topbar {
+      display: none;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="topbar-btn" id="btnBack" aria-label="Kembali" onclick="goHome()">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12H5"></path>
+          <path d="M12 19l-7-7 7-7"></path>
+        </svg>
+      </button>
+      <div class="topbar-title" id="topbarTitle"></div>
+      <button class="topbar-btn" id="btnShare" aria-label="Bagikan" onclick="shareApp()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="18" cy="5" r="3"></circle>
+          <circle cx="6" cy="12" r="3"></circle>
+          <circle cx="18" cy="19" r="3"></circle>
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+        </svg>
+      </button>
+    </header>
+    <!-- HALAMAN 1: BERANDA -->
+    <main id="view-home" class="view active">
+      <section class="hero-card">
+        <h1>Jadwal Kegiatan Ramadhan</h1>
+        <p class="hero-sub">Panduan Ibadah Harian</p>
+        <div class="hero-icon-row" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="#FFD54F">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+          </svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="#FFCA28">
+            <rect x="3" y="4" width="18" height="17" rx="3" fill="#FFFFFF" opacity="0.92"/>
+            <rect x="3" y="4" width="18" height="5" rx="2" fill="#EF5350"/>
+            <circle cx="8" cy="13" r="1.3" fill="#3F37C9"/>
+            <circle cx="12" cy="13" r="1.3" fill="#3F37C9"/>
+            <circle cx="16" cy="13" r="1.3" fill="#3F37C9"/>
+          </svg>
+        </div>
+                <div class="hero-bullets">
+ <div>Jadikan Ibadah Ramadhanmu Lebih Bermakna!</div>
+          <div>Jadwal Imsakiyah</div>
+          <div>Dzikir Pagi &amp; Petang</div>
+          <div>Jadwal Sholat</div>
+          <div>Pengingat Sahur &amp; Beduk Magrib</div>
+        </div>
+
+      </section>
+
+      <h2 class="section-label">MENU UTAMA</h2>
+
+      <section class="menu-grid">
+        <button class="menu-card grad-imsak" onclick="openPage('imsak', 'Jadwal Imsakiyah')">
+          <div class="menu-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="#FFFFFF">
+              <path d="M12 3a7.5 7.5 0 0 0 6.5 11.25A8 8 0 1 1 12 3z"/>
+              <circle cx="17.5" cy="16.5" r="4.5" fill="#00695C" stroke="#FFFFFF" stroke-width="1.5"/>
+              <path d="M17.5 14v2.7l1.8 1" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+            </svg>
+          </div>
+          <h3>Jadwal Imsakiyah</h3>
+          <p>Imsak &amp; Subuh</p>
+        </button>
+
+        <button class="menu-card grad-dzikir" onclick="openPage('dzikir', 'Dzikir Pagi & Petang')">
+          <div class="menu-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="8" cy="11" r="4.5" stroke-dasharray="2 2.2"/>
+              <path d="M8 15.5V19"/>
+              <path d="M14 8h6v10h-6z"/>
+              <path d="M17 8v10"/>
+            </svg>
+          </div>
+          <h3>Dzikir Pagi &amp; Petang</h3>
+          <p>Doa &amp; Wirid Harian</p>
+        </button>
+
+        <button class="menu-card grad-sholat" onclick="openPage('sholat', 'Jadwal Sholat')">
+          <div class="menu-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="#FFFFFF">
+              <path d="M12 2l.7 1.8H11.3L12 2z"/>
+              <path d="M12 5c-3.3 0-6 2.5-6 5.6V12h12v-1.4C18 7.5 15.3 5 12 5z"/>
+              <path d="M5 13h14v8h-4.5v-3.5a2.5 2.5 0 0 0-5 0V21H5v-8z"/>
+            </svg>
+          </div>
+          <h3>Jadwal Sholat</h3>
+          <p>5 Waktu Lengkap</p>
+        </button>
+
+        <button class="menu-card grad-ceklist" onclick="openPage('ceklist', 'Ceklist Kegiatan Ramadhan')">
+          <div class="menu-icon">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
+              <rect x="5" y="4" width="14" height="17" rx="3" fill="#FFFFFF"/>
+              <rect x="9" y="2.5" width="6" height="3" rx="1.2" fill="#E0F2F1"/>
+              <path d="M8.5 10.5l1.3 1.3 2.7-2.7" stroke="#00897B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M14 10.5h2.5M14 15.5h2.5" stroke="#00897B" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M8.5 15.5l1.3 1.3 2.7-2.7" stroke="#00897B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3>Ceklist Kegiatan Ramadhan</h3>
+          <p>Target Ibadah Harian</p>
+        </button>
+      </section>
+
+      <section class="banner-alarm">
+        <div class="banner-left">
+          <h3>Pengingat Sahur &amp; Beduk Magrib</h3>
+          <p>Waktu Berbuka</p>
+        </div>
+        <div class="banner-divider"></div>
+        <div class="banner-right">
+          <div class="label-top">Alarm Otomatis</div>
+          <div class="label-sub">Waktu Berbuka</div>
+          <button class="btn-atur" onclick="openPage('alarm', 'Pengingat Sahur & Beduk')">ATUR</button>
+        </div>
+      </section>
+
+      <div class="cmyk-frame-tab">
+        <div class="cmyk-frame-inner">
+          Aplikasi ini dikembangkan oleh <span class="amanda-cmyk-text">AmandaStudio</span>
+        </div>
+      </div>
+
+      <!-- Slot Simulasi Iklan Banner Beranda (AdMob / Amazon) -->
+      <div class="ad-slot-wrap" id="ad-slot-home" data-network="admob-or-amazon" data-format="banner-320x50">
+        <span class="ad-badge">Simulasi Iklan &bull; AdMob / Amazon</span>
+        <p class="ad-sim-text">Area Banner 320&times;50 (Tempel unit ID AdMob atau APS Amazon di konfigurasi JS)</p>
+      </div>
+    </main>
+    <!-- HALAMAN 2: JADWAL IMSAKIYAH -->
+    <section id="view-imsak" class="view">
+      <div class="sub-header-banner grad-imsak">
+        <h2>Jadwal Imsakiyah Ramadhan</h2>
+        <p>Wilayah Bekasi / WIB &bull; Dapat disesuaikan dengan kota Anda</p>
+      </div>
+
+      <div class="sub-card">
+        <div class="field-group">
+          <label for="imsakCitySelect">Pilih Zona / Penyesuaian Menit</label>
+          <select id="imsakCitySelect" class="field-input" onchange="renderImsakTable()">
+            <option value="0">Bekasi &amp; Jakarta (WIB +0 menit)</option>
+            <option value="-2">Bandung &amp; Jawa Barat (WIB -2 menit)</option>
+            <option value="-14">Semarang &amp; Yogyakarta (WIB -14 menit)</option>
+            <option value="-24">Surabaya &amp; Jawa Timur (WIB -24 menit)</option>
+            <option value="12">Palembang &amp; Lampung (WIB +12 menit)</option>
+          </select>
+        </div>
+
+        <table class="schedule-table">
+          <thead>
+            <tr>
+              <th>Hari</th>
+              <th>Imsak</th>
+              <th>Subuh</th>
+              <th>Dzuhur</th>
+              <th>Magrib</th>
+            </tr>
+          </thead>
+          <tbody id="imsakTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="ad-slot-wrap" id="ad-slot-imsak" data-network="admob-or-amazon" data-format="banner-320x50">
+        <span class="ad-badge">Simulasi Iklan &bull; AdMob / Amazon</span>
+        <p class="ad-sim-text">Slot Banner Halaman Imsakiyah (320&times;50)</p>
+      </div>
+    </section>
+
+    <!-- HALAMAN 3: DZIKIR PAGI & PETANG -->
+    <section id="view-dzikir" class="view">
+      <div class="sub-header-banner grad-dzikir">
+        <h2>Dzikir Pagi &amp; Petang</h2>
+        <p>Bacaan Arab, Latin, Terjemah, dan penghitung tasbih sentuh</p>
+      </div>
+
+      <div class="tab-switch">
+        <button id="tabDzikirPagi" class="active" onclick="switchDzikirTab('pagi')">Dzikir Pagi</button>
+        <button id="tabDzikirPetang" onclick="switchDzikirTab('petang')">Dzikir Petang</button>
+      </div>
+
+      <div id="dzikirListContainer"></div>
+
+      <div class="ad-slot-wrap" id="ad-slot-dzikir" data-network="admob-or-amazon" data-format="native-card">
+        <span class="ad-badge">Simulasi Iklan &bull; AdMob / Amazon</span>
+        <p class="ad-sim-text">Slot Native Card Halaman Dzikir</p>
+      </div>
+    </section>
+    <!-- HALAMAN 4: JADWAL SHOLAT 5 WAKTU -->
+    <section id="view-sholat" class="view">
+      <div class="sub-header-banner grad-sholat">
+        <h2>Jadwal Sholat 5 Waktu</h2>
+        <p>Aktifkan sakelar untuk memutar suara adzan merdu otomatis</p>
+      </div>
+
+      <div class="sub-card">
+        <div class="field-group">
+          <label for="adzanMp3File">Pilih File MP3 Adzan Merdu (Opsional dari HP)</label>
+          <input type="file" id="adzanMp3File" class="field-input" accept="audio/mpeg,audio/*" onchange="loadCustomAudio('adzan', this)" />
+        </div>
+        <div class="btn-row">
+          <button class="btn-action" onclick="playAlarmAudio('adzan')">Tes Adzan Merdu</button>
+          <button class="btn-action secondary" onclick="stopAllAudio()">Hentikan Audio</button>
+        </div>
+        <span class="status-pill" id="adzanAudioStatus">Sumber: Audio Adzan Bawaan (siap diganti MP3)</span>
+      </div>
+
+      <div class="sub-card" id="prayerListContainer"></div>
+
+      <div class="ad-slot-wrap" id="ad-slot-sholat" data-network="admob-or-amazon" data-format="banner-320x50">
+        <span class="ad-badge">Simulasi Iklan &bull; AdMob / Amazon</span>
+        <p class="ad-sim-text">Slot Banner Halaman Jadwal Sholat (320&times;50)</p>
+      </div>
+    </section>
+
+    <!-- HALAMAN 5: CEKLIST KEGIATAN RAMADHAN -->
+    <section id="view-ceklist" class="view">
+      <div class="sub-header-banner grad-ceklist">
+        <h2>Ceklist Kegiatan Ramadhan</h2>
+        <p>Pantau target ibadah harian dan simpan progres otomatis</p>
+      </div>
+
+      <div class="sub-card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong style="font-size:13.5px;">Progres Hari Ini</strong>
+          <strong style="font-size:13.5px; color:#00897B;" id="checklistPercent">0%</strong>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-bar" id="checklistProgressBar"></div>
+        </div>
+        <p style="font-size:11.5px; color:#5A627A;" id="checklistSummary">0 dari 8 target ibadah selesai</p>
+      </div>
+
+      <div class="sub-card" id="checklistContainer"></div>
+
+      <div class="sub-card">
+        <div class="field-group">
+          <label for="newChecklistInput">Tambah Target Kegiatan Baru</label>
+          <input type="text" id="newChecklistInput" class="field-input" placeholder="Contoh: Khatam 1 juz sebelum Tarawih" />
+        </div>
+        <div class="btn-row">
+          <button class="btn-action" onclick="addChecklistItem()">Tambah Target</button>
+          <button class="btn-action secondary" onclick="resetChecklistToday()">Reset Hari Ini</button>
+        </div>
+      </div>
+
+      <div class="ad-slot-wrap" id="ad-slot-ceklist" data-network="admob-or-amazon" data-format="native-card">
+        <span class="ad-badge">Simulasi Iklan &bull; AdMob / Amazon</span>
+        <p class="ad-sim-text">Slot Native Card Halaman Ceklist Ramadhan</p>
+      </div>
+    </section>
+    <!-- HALAMAN 6: PENGINGAT SAHUR & BEDUK MAGRIB -->
+    <section id="view-alarm" class="view">
+      <div class="sub-header-banner" style="background: linear-gradient(135deg, #D85604 0%, #E53935 100%);">
+        <h2>Pengingat Sahur &amp; Beduk Magrib</h2>
+        <p>MP3 teriakan bangunin sahur, beduk intro adzan, dan notifikasi mode tidur</p>
+      </div>
+
+      <div class="sub-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <div>
+            <div class="prayer-name">Alarm Sahur (Teriakan Bangunin Sahur)</div>
+            <div class="prayer-sub">Putar MP3 suara orang berteriak bangunin sahur</div>
+          </div>
+          <label class="switch-toggle">
+            <input type="checkbox" id="sahurToggle" checked onchange="saveAlarmConfig()" />
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+
+        <div class="field-group">
+          <label for="sahurTimeInput">Jam Alarm Sahur</label>
+          <input type="time" id="sahurTimeInput" class="field-input" value="03:30" onchange="saveAlarmConfig()" />
+        </div>
+
+        <div class="field-group">
+          <label for="sahurMp3File">File MP3 Teriakan Sahur (Opsional dari HP)</label>
+          <input type="file" id="sahurMp3File" class="field-input" accept="audio/mpeg,audio/*" onchange="loadCustomAudio('sahur', this)" />
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-action warn" onclick="playAlarmAudio('sahur')">Tes Suara Sahur</button>
+          <button class="btn-action secondary" onclick="stopAllAudio()">Stop</button>
+        </div>
+        <span class="status-pill" id="sahurAudioStatus">Sumber: Audio/Ucapan Sahur Bawaan (siap diganti MP3)</span>
+      </div>
+
+      <div class="sub-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <div>
+            <div class="prayer-name">Pengingat Beduk Magrib</div>
+            <div class="prayer-sub">Suara beduk khas intro sebelum adzan Magrib</div>
+          </div>
+          <label class="switch-toggle">
+            <input type="checkbox" id="bedukToggle" checked onchange="saveAlarmConfig()" />
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+
+        <div class="field-group">
+          <label for="bedukTimeInput">Jam Beduk Magrib</label>
+          <input type="time" id="bedukTimeInput" class="field-input" value="18:04" onchange="saveAlarmConfig()" />
+        </div>
+
+        <div class="field-group">
+          <label for="bedukMp3File">File MP3 Beduk Magrib (Opsional dari HP)</label>
+          <input type="file" id="bedukMp3File" class="field-input" accept="audio/mpeg,audio/*" onchange="loadCustomAudio('beduk', this)" />
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-action warn" onclick="playAlarmAudio('beduk')">Tes Beduk Magrib</button>
+          <button class="btn-action secondary" onclick="stopAllAudio()">Stop</button>
+        </div>
+        <span class="status-pill" id="bedukAudioStatus">Sumber: Sintesis Beduk Intro Adzan Bawaan</span>
+      </div>
+
+      <div class="sub-card">
+        <strong style="font-size:13.5px; display:block; margin-bottom:6px;">Siaga Notifikasi &amp; Mode Tidur HP</strong>
+        <p style="font-size:11.5px; color:#5A627A; line-height:1.45; margin-bottom:8px;">
+          Aktifkan izin notifikasi sistem dan mode siaga (Wake Lock) agar suara sahur, beduk, dan adzan tetap berbunyi saat layar redup. Untuk alarm penuh saat proses browser ditutup total di Android, bungkus file ini memakai Capacitor/Cordova dengan plugin AlarmManager &amp; Foreground Service.
+        </p>
+        <div class="btn-row">
+          <button class="btn-action" onclick="enableSleepModeAlarm()">Aktifkan Notifikasi &amp; Siaga</button>
+          <button class="btn-action secondary" onclick="showSimulatedInterstitial('preview')">Tes Iklan Interstitial</button>
+        </div>
+        <span class="status-pill" id="sleepGuardStatus">Status: Belum diaktifkan</span>
+      </div>
+    </section>
+
+    <!-- MODAL SIMULASI IKLAN INTERSTITIAL (ADMOB / AMAZON) -->
+    <div class="interstitial-modal" id="interstitialModal" role="dialog" aria-modal="true">
+      <div class="interstitial-box">
+        <span class="ad-badge" id="interstitialBadge">Simulasi Interstitial &bull; AdMob / Amazon</span>
+        <h3 style="font-size:16px; margin:8px 0 6px;">Slot Iklan Layar Penuh</h3>
+        <p class="ad-sim-text" id="interstitialDesc">
+          Di produksi Android, fungsi ini memanggil AdMob InterstitialAd atau Amazon APS DTBAdInterstitial.
+        </p>
+        <button class="interstitial-close" onclick="closeSimulatedInterstitial()">Tutup &amp; Lanjutkan</button>
+      </div>
+    </div>
+
+    <!-- Elemen Audio MP3 (default mengarah ke folder audio/ lokal jika tersedia) -->
+    <audio id="audio-sahur" preload="auto" src="audio/teriakan-sahur.mp3"></audio>
+    <audio id="audio-beduk" preload="auto" src="audio/beduk-magrib.mp3"></audio>
+    <audio id="audio-adzan" preload="auto" src="audio/adzan-merdu.mp3"></audio>
+  </div>
+  <script>
+    // Konfigurasi Iklan: ubah provider ke 'admob' atau 'amazon' saat integrasi APK/WebView
+    const AD_CONFIG = {
+      mode: 'simulation', // 'simulation' | 'admob' | 'amazon'
+      provider: 'admob',  // 'admob' | 'amazon'
+      admob: {
+        bannerHomeId: 'ca-app-pub-XXXXXXXXXXXXXXXX/1111111111',
+        bannerImsakId: 'ca-app-pub-XXXXXXXXXXXXXXXX/2222222222',
+        nativeDzikirId: 'ca-app-pub-XXXXXXXXXXXXXXXX/3333333333',
+        bannerSholatId: 'ca-app-pub-XXXXXXXXXXXXXXXX/4444444444',
+        nativeCeklistId: 'ca-app-pub-XXXXXXXXXXXXXXXX/5555555555',
+        interstitialId: 'ca-app-pub-XXXXXXXXXXXXXXXX/6666666666'
+      },
+      amazon: {
+        appKey: 'AMAZON_APS_APP_KEY_DISINI',
+        bannerSlotUuid: '00000000-0000-0000-0000-000000000001',
+        nativeSlotUuid: '00000000-0000-0000-0000-000000000002',
+        interstitialSlotUuid: '00000000-0000-0000-0000-000000000003'
+      }
+    };
+
+    // Basis jadwal WIB (Bekasi / Jakarta) untuk simulasi 10 hari pertama Ramadhan
+    const BASE_IMSAK_SCHEDULE = [
+      { day: '1 Ram', imsak: '04:31', subuh: '04:41', dzuhur: '12:06', magrib: '18:13' },
+      { day: '2 Ram', imsak: '04:31', subuh: '04:41', dzuhur: '12:06', magrib: '18:12' },
+      { day: '3 Ram', imsak: '04:31', subuh: '04:41', dzuhur: '12:05', magrib: '18:12' },
+      { day: '4 Ram', imsak: '04:31', subuh: '04:41', dzuhur: '12:05', magrib: '18:11' },
+      { day: '5 Ram', imsak: '04:31', subuh: '04:41', dzuhur: '12:05', magrib: '18:11' },
+      { day: '6 Ram', imsak: '04:31', subuh: '04:41', dzuhur: '12:05', magrib: '18:10' },
+      { day: '7 Ram', imsak: '04:31', subuh: '04:41', dzuhur: '12:04', magrib: '18:10' },
+      { day: '8 Ram', imsak: '04:31', subuh: '04:41', dzuhur: '12:04', magrib: '18:09' },
+      { day: '9 Ram', imsak: '04:31', subuh: '04:41', dzuhur: '12:04', magrib: '18:09' },
+      { day: '10 Ram', imsak: '04:31', subuh: '04:41', dzuhur: '12:03', magrib: '18:08' }
+    ];
+
+    const DEFAULT_PRAYERS = [
+      { id: 'subuh', name: 'Subuh', sub: 'Awal fajar shadiq', time: '04:41', enabled: true },
+      { id: 'dzuhur', name: 'Dzuhur', sub: 'Tergelincir matahari', time: '12:06', enabled: true },
+      { id: 'ashar', name: 'Ashar', sub: 'Bayangan sama panjang', time: '15:18', enabled: true },
+      { id: 'magrib', name: 'Magrib', sub: 'Berbuka puasa & beduk', time: '18:13', enabled: true },
+      { id: 'isya', name: 'Isya', sub: 'Dilanjutkan sholat Tarawih', time: '19:22', enabled: true }
+    ];
+    const DZIKIR_DATA = {
+      pagi: [
+        {
+          id: 'p1',
+          arab: 'أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ',
+          latin: 'Ashbahnaa wa ashbahal mulku lillaah, walhamdulillaah, laa ilaaha illallaahu wahdahu laa syariika lah.',
+          arti: 'Kami telah memasuki waktu pagi dan kerajaan hanya milik Allah, segala puji bagi Allah, tiada Tuhan selain Allah Yang Maha Esa.',
+          target: 1
+        },
+        {
+          id: 'p2',
+          arab: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ',
+          latin: 'Subhaanallaahi wa bihamdih.',
+          arti: 'Maha Suci Allah dan segala puji bagi-Nya.',
+          target: 33
+        },
+        {
+          id: 'p3',
+          arab: 'بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ',
+          latin: 'Bismillaahilladzii laa yadhurru ma’asmihi syai’un fil ardhi wa laa fis samaa’i wa huwas samii’ul ‘aliim.',
+          arti: 'Dengan nama Allah yang bersama nama-Nya tidak ada sesuatu pun di bumi maupun di langit yang dapat membahayakan.',
+          target: 3
+        }
+      ],
+      petang: [
+        {
+          id: 's1',
+          arab: 'أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ',
+          latin: 'Amsainaa wa amsal mulku lillaah, walhamdulillaah, laa ilaaha illallaahu wahdahu laa syariika lah.',
+          arti: 'Kami telah memasuki waktu petang dan kerajaan hanya milik Allah, segala puji bagi Allah, tiada Tuhan selain Allah.',
+          target: 1
+        },
+        {
+          id: 's2',
+          arab: 'أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ',
+          latin: 'Astaghfirullaaha wa atuubu ilaih.',
+          arti: 'Aku memohon ampun kepada Allah dan bertaubat kepada-Nya.',
+          target: 33
+        },
+        {
+          id: 's3',
+          arab: 'أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ',
+          latin: 'A’uudzu bikalimaatillaahit taammaati min syarri maa khalaq.',
+          arti: 'Aku berlindung dengan kalimat-kalimat Allah yang sempurna dari kejahatan makhluk yang Dia ciptakan.',
+          target: 3
+        }
+      ]
+    };
+
+    const DEFAULT_CHECKLIST = [
+      { id: 'c1', text: 'Makan sahur & niat puasa Ramadhan', done: false },
+      { id: 'c2', text: 'Sholat Subuh berjamaah', done: false },
+      { id: 'c3', text: 'Dzikir pagi setelah Subuh', done: false },
+      { id: 'c4', text: 'Tilawah Al-Qur’an minimal 4 halaman', done: false },
+      { id: 'c5', text: 'Sholat Dzuhur, Ashar, dan sedekah harian', done: false },
+      { id: 'c6', text: 'Dzikir petang menjelang Magrib', done: false },
+      { id: 'c7', text: 'Menyegerakan berbuka & doa buka puasa', done: false },
+      { id: 'c8', text: 'Sholat Isya, Tarawih, dan Witir', done: false }
+    ];
+
+    let activeDzikirMode = 'pagi';
+    const dzikirProgress = {};
+    let pageOpenCount = 0;
+
+    function openPage(pageKey, titleText) {
+      document.querySelectorAll('.view').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById('view-' + pageKey);
+      if (target) target.classList.add('active');
+
+      const titleEl = document.getElementById('topbarTitle');
+      titleEl.textContent = titleText || '';
+      titleEl.classList.toggle('visible', pageKey !== 'home');
+      document.querySelector('.topbar').style.display = pageKey === 'home' ? 'none' : 'flex';
+
+
+      pageOpenCount++;
+      if (pageOpenCount % 3 === 0) {
+        showSimulatedInterstitial('navigation');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goHome() {
+      openPage('home', '');
+    }
+    const INDONESIA_REGIONS = [
+      { label: 'Banda Aceh & Aceh (WIB)', zone: 'WIB', offset: 47 },
+      { label: 'Medan & Sumatra Utara (WIB)', zone: 'WIB', offset: 33 },
+      { label: 'Padang & Sumatra Barat (WIB)', zone: 'WIB', offset: 22 },
+      { label: 'Pekanbaru & Riau (WIB)', zone: 'WIB', offset: 22 },
+      { label: 'Batam & Kep. Riau (WIB)', zone: 'WIB', offset: 11 },
+      { label: 'Jambi (WIB)', zone: 'WIB', offset: 13 },
+      { label: 'Palembang & Sumatra Selatan (WIB)', zone: 'WIB', offset: 12 },
+      { label: 'Bengkulu (WIB)', zone: 'WIB', offset: 19 },
+      { label: 'Pangkal Pinang & Babel (WIB)', zone: 'WIB', offset: 4 },
+      { label: 'Bandar Lampung & Lampung (WIB)', zone: 'WIB', offset: 6 },
+      { label: 'Serang & Banten (WIB)', zone: 'WIB', offset: 3 },
+      { label: 'Bekasi & DKI Jakarta (WIB)', zone: 'WIB', offset: 0 },
+      { label: 'Bandung & Jawa Barat (WIB)', zone: 'WIB', offset: -2 },
+      { label: 'Semarang & Jawa Tengah (WIB)', zone: 'WIB', offset: -14 },
+      { label: 'Yogyakarta (WIB)', zone: 'WIB', offset: -14 },
+      { label: 'Surabaya & Jawa Timur (WIB)', zone: 'WIB', offset: -24 },
+      { label: 'Pontianak & Kalbar (WIB)', zone: 'WIB', offset: -10 },
+      { label: 'Palangka Raya & Kalteng (WIB)', zone: 'WIB', offset: -28 },
+      { label: 'Banjarmasin & Kalsel (WITA)', zone: 'WITA', offset: 29 },
+      { label: 'Samarinda & Kaltim (WITA)', zone: 'WITA', offset: 19 },
+      { label: 'Tanjung Selor & Kaltara (WITA)', zone: 'WITA', offset: 18 },
+      { label: 'Denpasar & Bali (WITA)', zone: 'WITA', offset: 27 },
+      { label: 'Mataram & NTB (WITA)', zone: 'WITA', offset: 24 },
+      { label: 'Kupang & NTT (WITA)', zone: 'WITA', offset: -1 },
+      { label: 'Makassar & Sulsel (WITA)', zone: 'WITA', offset: 11 },
+      { label: 'Mamuju & Sulbar (WITA)', zone: 'WITA', offset: 12 },
+      { label: 'Palu & Sulteng (WITA)', zone: 'WITA', offset: 9 },
+      { label: 'Kendari & Sultra (WITA)', zone: 'WITA', offset: -2 },
+      { label: 'Gorontalo (WITA)', zone: 'WITA', offset: -4 },
+      { label: 'Manado & Sulut (WITA)', zone: 'WITA', offset: -11 },
+      { label: 'Sofifi / Ternate & Malut (WIT)', zone: 'WIT', offset: 31 },
+      { label: 'Ambon & Maluku (WIT)', zone: 'WIT', offset: 28 },
+      { label: 'Sorong & Papua Barat Daya (WIT)', zone: 'WIT', offset: 16 },
+      { label: 'Manokwari & Papua Barat (WIT)', zone: 'WIT', offset: 8 },
+      { label: 'Nabire & Papua Tengah (WIT)', zone: 'WIT', offset: 4 },
+      { label: 'Wamena & Papua Pegunungan (WIT)', zone: 'WIT', offset: -7 },
+      { label: 'Merauke & Papua Selatan (WIT)', zone: 'WIT', offset: -13 },
+      { label: 'Jayapura & Papua (WIT)', zone: 'WIT', offset: -14 }
+    ];
+
+    function populateIndonesiaRegions() {
+      const sel = document.getElementById('imsakCitySelect');
+      if (!sel) return;
+      sel.innerHTML = INDONESIA_REGIONS.map((reg, idx) =>
+        `<option value="${idx}" ${reg.label.startsWith('Bekasi') ? 'selected' : ''}>${reg.label}</option>`
+      ).join('');
+    }
+
+    function shiftTimeMinutes(hhmm, deltaMin) {
+      const [h, m] = hhmm.split(':').map(Number);
+      const total = (h * 60 + m + deltaMin + 1440) % 1440;
+      const nh = String(Math.floor(total / 60)).padStart(2, '0');
+      const nm = String(total % 60).padStart(2, '0');
+      return `${nh}:${nm}`;
+    }
+
+    function renderImsakTable() {
+      const sel = document.getElementById('imsakCitySelect');
+      const idx = Number(sel?.value || 0);
+      const region = INDONESIA_REGIONS[idx] || INDONESIA_REGIONS[11];
+      const tbody = document.getElementById('imsakTableBody');
+      if (!tbody) return;
+
+      tbody.innerHTML = BASE_IMSAK_SCHEDULE.map((row, i) => `
+        <tr class="${i === 0 ? 'today-row' : ''}">
+          <td>${row.day}</td>
+          <td>${shiftTimeMinutes(row.imsak, region.offset)}</td>
+          <td>${shiftTimeMinutes(row.subuh, region.offset)}</td>
+          <td>${shiftTimeMinutes(row.dzuhur, region.offset)}</td>
+          <td>${shiftTimeMinutes(row.magrib, region.offset)} ${region.zone}</td>
+        </tr>
+      `).join('');
+    }
+
+    function switchDzikirTab(mode) {
+      activeDzikirMode = mode;
+      document.getElementById('tabDzikirPagi').classList.toggle('active', mode === 'pagi');
+      document.getElementById('tabDzikirPetang').classList.toggle('active', mode === 'petang');
+      renderDzikirList();
+    }
+
+    function renderDzikirList() {
+      const box = document.getElementById('dzikirListContainer');
+      if (!box) return;
+      const items = DZIKIR_DATA[activeDzikirMode] || [];
+      box.innerHTML = items.map(item => {
+        const count = dzikirProgress[item.id] || 0;
+        const done = count >= item.target;
+        return `
+          <div class="sub-card">
+            <div class="arabic-text">${item.arab}</div>
+            <div class="latin-text">${item.latin}</div>
+            <div class="meaning-text">${item.arti}</div>
+            <button class="tasbih-btn ${done ? 'done' : ''}" onclick="tapDzikir('${item.id}', ${item.target})">
+              ${done ? `Selesai (${count}/${item.target})` : `Hitung Tasbih: ${count} / ${item.target}`}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function tapDzikir(id, target) {
+      const curr = dzikirProgress[id] || 0;
+      dzikirProgress[id] = curr >= target ? 0 : curr + 1;
+      if (navigator.vibrate) navigator.vibrate(25);
+      renderDzikirList();
+    }
+
+    function loadPrayers() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('amanda_prayers_v1'));
+        if (Array.isArray(saved) && saved.length === 5) return saved;
+      } catch (e) {}
+      return DEFAULT_PRAYERS.map(p => ({ ...p }));
+    }
+
+    let prayersState = loadPrayers();
+
+    function renderPrayerList() {
+      const box = document.getElementById('prayerListContainer');
+      if (!box) return;
+      box.innerHTML = prayersState.map((p, idx) => `
+        <div class="prayer-row">
+          <div>
+            <div class="prayer-name">${p.name}</div>
+            <div class="prayer-sub">${p.sub}</div>
+          </div>
+          <div style="display:flex; align-items:center;">
+            <span class="prayer-time">${p.time}</span>
+            <label class="switch-toggle">
+              <input type="checkbox" ${p.enabled ? 'checked' : ''} onchange="togglePrayerAlarm(${idx}, this.checked)" />
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function togglePrayerAlarm(idx, isOn) {
+      prayersState[idx].enabled = isOn;
+      localStorage.setItem('amanda_prayers_v1', JSON.stringify(prayersState));
+    }
+    function loadChecklist() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('amanda_checklist_v1'));
+        if (Array.isArray(saved) && saved.length > 0) return saved;
+      } catch (e) {}
+      return DEFAULT_CHECKLIST.map(item => ({ ...item }));
+    }
+
+    let checklistState = loadChecklist();
+
+    function saveChecklist() {
+      localStorage.setItem('amanda_checklist_v1', JSON.stringify(checklistState));
+    }
+
+    function renderChecklist() {
+      const box = document.getElementById('checklistContainer');
+      const bar = document.getElementById('checklistProgressBar');
+      const pctEl = document.getElementById('checklistPercent');
+      const sumEl = document.getElementById('checklistSummary');
+      if (!box) return;
+
+      const total = checklistState.length;
+      const doneCount = checklistState.filter(i => i.done).length;
+      const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+
+      if (bar) bar.style.width = pct + '%';
+      if (pctEl) pctEl.textContent = pct + '%';
+      if (sumEl) sumEl.textContent = `${doneCount} dari ${total} target ibadah selesai`;
+
+      box.innerHTML = checklistState.map((item, idx) => `
+        <label class="check-item ${item.done ? 'checked' : ''}">
+          <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleChecklistItem(${idx}, this.checked)" />
+          <span>${item.text}</span>
+        </label>
+      `).join('');
+    }
+
+    function toggleChecklistItem(idx, checked) {
+      checklistState[idx].done = checked;
+      saveChecklist();
+      renderChecklist();
+    }
+
+    function addChecklistItem() {
+      const input = document.getElementById('newChecklistInput');
+      const text = (input?.value || '').trim();
+      if (!text) return;
+      checklistState.push({ id: 'c_' + Date.now(), text, done: false });
+      input.value = '';
+      saveChecklist();
+      renderChecklist();
+    }
+
+    function resetChecklistToday() {
+      checklistState = checklistState.map(item => ({ ...item, done: false }));
+      saveChecklist();
+      renderChecklist();
+    }
+
+    let sharedAudioCtx = null;
+    const customAudioUrls = { sahur: null, beduk: null, adzan: null };
+
+    function getAudioCtx() {
+      if (!sharedAudioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) sharedAudioCtx = new Ctx();
+      }
+      if (sharedAudioCtx && sharedAudioCtx.state === 'suspended') {
+        sharedAudioCtx.resume();
+      }
+      return sharedAudioCtx;
+    }
+
+    function loadCustomAudio(type, inputEl) {
+      const file = inputEl?.files?.[0];
+      if (!file) return;
+      if (customAudioUrls[type]) URL.revokeObjectURL(customAudioUrls[type]);
+      const blobUrl = URL.createObjectURL(file);
+      customAudioUrls[type] = blobUrl;
+
+      const el = document.getElementById('audio-' + type);
+      if (el) {
+        el.src = blobUrl;
+        el.load();
+      }
+      const badge = document.getElementById(type + 'AudioStatus');
+      if (badge) {
+        badge.textContent = `MP3 aktif: ${file.name}`;
+        badge.classList.add('active');
+      }
+    }
+
+    function stopAllAudio() {
+      ['sahur', 'beduk', 'adzan'].forEach(type => {
+        const el = document.getElementById('audio-' + type);
+        if (el) {
+          el.pause();
+          el.currentTime = 0;
+        }
+      });
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function playFallbackBedukIntro() {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const pattern = [0, 0.55, 1.05, 1.38, 1.66, 2.05, 2.35, 2.6, 2.85, 3.35];
+      pattern.forEach((offset, idx) => {
+        const t = ctx.currentTime + offset;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        const baseFreq = idx === pattern.length - 1 ? 82 : 98;
+        osc.frequency.setValueAtTime(baseFreq * 1.45, t);
+        osc.frequency.exponentialRampToValueAtTime(baseFreq * 0.52, t + 0.42);
+        gain.gain.setValueAtTime(0.85, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.48);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.5);
+      });
+    }
+
+    function playFallbackAdzanTone() {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const notes = [
+        { f: 293.66, d: 0.7 },
+        { f: 329.63, d: 0.6 },
+        { f: 349.23, d: 0.85 },
+        { f: 329.63, d: 0.65 },
+        { f: 293.66, d: 1.0 }
+      ];
+      let t = ctx.currentTime;
+      notes.forEach(n => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(n.f, t);
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.linearRampToValueAtTime(0.28, t + 0.12);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + n.d);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + n.d + 0.04);
+        t += n.d;
+      });
+    }
+
+    function playFallbackSahurCall() {
+      if ('speechSynthesis' in window) {
+        const utter = new SpeechSynthesisUtterance('Sahur! Sahur! Ayo bangun makan sahur, waktu imsak sebentar lagi!');
+        utter.lang = 'id-ID';
+        utter.rate = 1.08;
+        utter.pitch = 1.15;
+        window.speechSynthesis.speak(utter);
+      } else {
+        playFallbackBedukIntro();
+      }
+    }
+
+    function playAlarmAudio(type) {
+      stopAllAudio();
+      const el = document.getElementById('audio-' + type);
+      if (el && el.getAttribute('src')) {
+        el.volume = 1.0;
+        const p = el.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(() => {
+            if (type === 'beduk') playFallbackBedukIntro();
+            else if (type === 'adzan') playFallbackAdzanTone();
+            else playFallbackSahurCall();
+          });
+        }
+        return;
+      }
+      if (type === 'beduk') playFallbackBedukIntro();
+      else if (type === 'adzan') playFallbackAdzanTone();
+      else playFallbackSahurCall();
+    }
+    let wakeLockSentinel = null;
+    let swRegistration = null;
+    let lastTriggeredKey = '';
+
+    function loadAlarmConfig() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('amanda_alarm_cfg_v1'));
+        if (saved && typeof saved === 'object') return saved;
+      } catch (e) {}
+      return {
+        sahurEnabled: true,
+        sahurTime: '03:30',
+        bedukEnabled: true,
+        bedukTime: '18:04'
+      };
+    }
+
+    function applyAlarmConfigToUI() {
+      const cfg = loadAlarmConfig();
+      const sToggle = document.getElementById('sahurToggle');
+      const sTime = document.getElementById('sahurTimeInput');
+      const bToggle = document.getElementById('bedukToggle');
+      const bTime = document.getElementById('bedukTimeInput');
+      if (sToggle) sToggle.checked = !!cfg.sahurEnabled;
+      if (sTime && cfg.sahurTime) sTime.value = cfg.sahurTime;
+      if (bToggle) bToggle.checked = !!cfg.bedukEnabled;
+      if (bTime && cfg.bedukTime) bTime.value = cfg.bedukTime;
+    }
+
+    function saveAlarmConfig() {
+      const cfg = {
+        sahurEnabled: !!document.getElementById('sahurToggle')?.checked,
+        sahurTime: document.getElementById('sahurTimeInput')?.value || '03:30',
+        bedukEnabled: !!document.getElementById('bedukToggle')?.checked,
+        bedukTime: document.getElementById('bedukTimeInput')?.value || '18:04'
+      };
+      localStorage.setItem('amanda_alarm_cfg_v1', JSON.stringify(cfg));
+    }
+
+    function registerInlineServiceWorker() {
+      if (!('serviceWorker' in navigator)) return;
+      const swCode = `
+        self.addEventListener('install', () => self.skipWaiting());
+        self.addEventListener('activate', event => event.waitUntil(self.clients.claim()));
+        self.addEventListener('notificationclick', event => {
+          event.notification.close();
+          event.waitUntil(
+            self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
+              if (list.length > 0) return list[0].focus();
+              return self.clients.openWindow('./');
+            })
+          );
+        });
+      `;
+      try {
+        const blob = new Blob([swCode], { type: 'application/javascript' });
+        const swUrl = URL.createObjectURL(blob);
+        navigator.serviceWorker.register(swUrl).then(reg => {
+          swRegistration = reg;
+        }).catch(() => {});
+      } catch (e) {}
+    }
+
+    async function requestWakeLock() {
+      if (!('wakeLock' in navigator)) return false;
+      try {
+        wakeLockSentinel = await navigator.wakeLock.request('screen');
+        wakeLockSentinel.addEventListener('release', () => {
+          wakeLockSentinel = null;
+        });
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function enableSleepModeAlarm() {
+      getAudioCtx();
+      registerInlineServiceWorker();
+
+      let notifStatus = 'tidak didukung';
+      if ('Notification' in window) {
+        try {
+          const perm = await Notification.requestPermission();
+          notifStatus = perm === 'granted' ? 'aktif' : perm;
+        } catch (e) {
+          notifStatus = 'ditolak';
+        }
+      }
+
+      const wakeActive = await requestWakeLock();
+      const statusEl = document.getElementById('sleepGuardStatus');
+      if (statusEl) {
+        statusEl.textContent = `Status: Notifikasi ${notifStatus} • Siaga layar ${wakeActive ? 'aktif' : 'terbatas browser'}`;
+        statusEl.classList.toggle('active', notifStatus === 'aktif' || wakeActive);
+      }
+
+      sendSystemNotification(
+        'Pengingat Ramadhan Siaga',
+        'Alarm sahur, beduk Magrib, dan adzan merdu siap berbunyi.'
+      );
+    }
+
+    function sendSystemNotification(title, body) {
+      if (!('Notification' in window) || Notification.permission !== 'granted') return;
+      const options = {
+        body,
+        vibrate: [250, 120, 250, 120, 350],
+        requireInteraction: true,
+        renotify: true,
+        tag: 'amanda-ramadhan-alarm'
+      };
+      if (swRegistration && swRegistration.showNotification) {
+        swRegistration.showNotification(title, options).catch(() => {});
+      } else {
+        try {
+          new Notification(title, options);
+        } catch (e) {}
+      }
+    }
+
+    function checkScheduledAlarms() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      const currentHHMM = `${hh}:${mm}`;
+      const dayStamp = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}-${currentHHMM}`;
+
+      const cfg = loadAlarmConfig();
+      if (cfg.sahurEnabled && currentHHMM === cfg.sahurTime && lastTriggeredKey !== `sahur-${dayStamp}`) {
+        lastTriggeredKey = `sahur-${dayStamp}`;
+        playAlarmAudio('sahur');
+        sendSystemNotification('Waktunya Sahur!', 'Sahur! Sahur! Segera bangun dan persiapkan makan sahur.');
+        return;
+      }
+
+      if (cfg.bedukEnabled && currentHHMM === cfg.bedukTime && lastTriggeredKey !== `beduk-${dayStamp}`) {
+        lastTriggeredKey = `beduk-${dayStamp}`;
+        playAlarmAudio('beduk');
+        sendSystemNotification('Beduk Magrib Berbunyi', 'Menjelang waktu berbuka puasa dan adzan Magrib.');
+        return;
+      }
+
+      const activePrayer = prayersState.find(p => p.enabled && p.time === currentHHMM);
+      if (activePrayer && lastTriggeredKey !== `prayer-${activePrayer.id}-${dayStamp}`) {
+        lastTriggeredKey = `prayer-${activePrayer.id}-${dayStamp}`;
+        playAlarmAudio('adzan');
+        sendSystemNotification(
+          `Waktu Sholat ${activePrayer.name}`,
+          `Telah masuk waktu sholat ${activePrayer.name} (${activePrayer.time}).`
+        );
+      }
+    }
+
+    function showSimulatedInterstitial(reason) {
+      if (AD_CONFIG.mode === 'admob' && window.AndroidAds?.showAdMobInterstitial) {
+        window.AndroidAds.showAdMobInterstitial(AD_CONFIG.admob.interstitialId);
+        return;
+      }
+      if (AD_CONFIG.mode === 'amazon' && window.AndroidAds?.showAmazonInterstitial) {
+        window.AndroidAds.showAmazonInterstitial(AD_CONFIG.amazon.interstitialSlotUuid);
+        return;
+      }
+
+      const modal = document.getElementById('interstitialModal');
+      const badge = document.getElementById('interstitialBadge');
+      const desc = document.getElementById('interstitialDesc');
+      if (!modal) return;
+
+      const labelProvider = AD_CONFIG.provider === 'amazon' ? 'Amazon APS' : 'Google AdMob';
+      if (badge) badge.textContent = `Simulasi Interstitial • ${labelProvider}`;
+      if (desc) {
+        desc.textContent = reason === 'navigation'
+          ? `Pemicu otomatis tiap 3 perpindahan menu. Siap dihubungkan ke ${labelProvider}.`
+          : `Pratinjau slot layar penuh untuk unit ${labelProvider}.`;
+      }
+      modal.classList.add('open');
+    }
+
+    function closeSimulatedInterstitial() {
+      const modal = document.getElementById('interstitialModal');
+      if (modal) modal.classList.remove('open');
+    }
+    function shareApp() {
+      const shareData = {
+        title: 'Jadwal Kegiatan Ramadhan - AmandaStudio',
+        text: 'Jadwal Imsakiyah seluruh Indonesia, Dzikir Pagi & Petang, Jadwal Sholat, Ceklist Ramadhan, serta pengingat Sahur & Beduk Magrib.'
+      };
+      if (navigator.share) {
+        navigator.share(shareData).catch(() => {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(`${shareData.title} — ${shareData.text}`).catch(() => {});
+      }
+    }
+
+    function initAdSlots() {
+      const slotMap = {
+        'ad-slot-home': { admob: AD_CONFIG.admob.bannerHomeId, amazon: AD_CONFIG.amazon.bannerSlotUuid },
+        'ad-slot-imsak': { admob: AD_CONFIG.admob.bannerImsakId, amazon: AD_CONFIG.amazon.bannerSlotUuid },
+        'ad-slot-dzikir': { admob: AD_CONFIG.admob.nativeDzikirId, amazon: AD_CONFIG.amazon.nativeSlotUuid },
+        'ad-slot-sholat': { admob: AD_CONFIG.admob.bannerSholatId, amazon: AD_CONFIG.amazon.bannerSlotUuid },
+        'ad-slot-ceklist': { admob: AD_CONFIG.admob.nativeCeklistId, amazon: AD_CONFIG.amazon.nativeSlotUuid }
+      };
+
+      Object.entries(slotMap).forEach(([slotId, ids]) => {
+        const el = document.getElementById(slotId);
+        if (!el) return;
+        const unitId = AD_CONFIG.provider === 'amazon' ? ids.amazon : ids.admob;
+        el.setAttribute('data-unit-id', unitId);
+
+        if (AD_CONFIG.mode === 'admob' && window.AndroidAds?.mountAdMobSlot) {
+          window.AndroidAds.mountAdMobSlot(slotId, unitId);
+        } else if (AD_CONFIG.mode === 'amazon' && window.AndroidAds?.mountAmazonSlot) {
+          window.AndroidAds.mountAmazonSlot(slotId, unitId);
+        }
+      });
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && document.getElementById('sleepGuardStatus')?.classList.contains('active')) {
+        requestWakeLock();
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      populateIndonesiaRegions();
+      renderImsakTable();
+      renderDzikirList();
+      renderPrayerList();
+      renderChecklist();
+      applyAlarmConfigToUI();
+      initAdSlots();
+      document.querySelector('.topbar').style.display = 'none';
+
+
+      setInterval(checkScheduledAlarms, 15000);
+      checkScheduledAlarms();
+    });
+  </script>
+</body>
+</html>
