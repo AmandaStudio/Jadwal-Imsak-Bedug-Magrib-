@@ -1,0 +1,61 @@
+name: Build Android APK Jadwal Imsak & Bedug Magrib
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Kode Repositori
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Siapkan Folder Web & Inisialisasi Capacitor
+        run: |
+          mkdir -p www
+          cp index.html manifest.json service-worker.js www/ || true
+          cp *.png *.mp3 *.wav www/ 2>/dev/null || true
+          npm init -y
+          npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/assets
+          npx cap init "Jadwal Imsak & Bedug Magrib" "com.amandastudio.imsakmagrib" --web-dir www
+          npx cap add android
+
+      - name: Generate Ikon Launcher Android (Jika ada icon.png)
+        run: |
+          if [ -f "icon.png" ]; then
+            mkdir -p assets
+            cp icon.png assets/icon.png
+            npx capacitor-assets generate --android
+          fi
+
+      - name: Tambahkan Izin Lokasi, Notifikasi & Alarm di AndroidManifest
+        run: |
+          MANIFEST="android/app/src/main/AndroidManifest.xml"
+          sed -i 's|<uses-permission android:name="android.permission.INTERNET" />|<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <uses-permission android:name="android.permission.VIBRATE" />\n    <uses-permission android:name="android.permission.WAKE_LOCK" />|' $MANIFEST
+
+      - name: Sinkronisasi & Build Debug APK
+        run: |
+          npx cap sync android
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload Hasil APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Jadwal-Imsak-Bedug-Magrib-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
